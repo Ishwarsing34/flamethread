@@ -9,10 +9,18 @@ import roastRouter from './routes/roast.js';
 
 const app = new Hono();
 
+// Extra allowed origins (your deployed frontend) come from CORS_ORIGINS,
+// comma-separated, e.g. CORS_ORIGINS=https://flamethread.vercel.app
+const allowedOrigins = [
+  'http://localhost:3000',
+  ...(process.env.CORS_ORIGINS || '')
+    .split(',')
+    .map((o) => o.trim().replace(/\/+$/, ''))
+    .filter(Boolean),
+];
+
 app.use('*', cors({
-  origin: [
-    'http://localhost:3000',
-  ],
+  origin: allowedOrigins,
   credentials: true,
 }));
 

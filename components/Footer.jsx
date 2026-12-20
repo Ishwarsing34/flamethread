@@ -25,7 +25,7 @@ export default function Footer() {
           <span className="text-ink">Ishwar Singh</span>
         </p>
 
-        <p className="font-mono text-xs text-ink-3">Not affiliated with Reddit.</p>
+        <p className="font-mono text-xs text-ink-3">Made with spite. Not affiliated with Reddit.</p>
       </div>
     </footer>
   );

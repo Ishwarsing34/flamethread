@@ -1,9 +1,11 @@
 "use client";
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { ConfettiButton } from "@/components/confetti-button";
 import { toast } from 'sonner';
-import config from '../config.json';
+import config from '@/lib/config';
+
+const SAMPLE_NAMES = ['touch_grass_pls', 'karma_farmer_42', 'definitely_not_a_bot', 'main_character_mike', 'sleep_is_optional', 'your_username_here'];
 
 const emitEnergy = (level) => {
   if (typeof window !== "undefined") {
@@ -14,6 +16,12 @@ const emitEnergy = (level) => {
 export default function UsernameForm({ onSubmitComplete }) {
   const [username, setUsername] = useState('');
   const [isLoading, setIsLoading] = useState(false);
+  const [nameIdx, setNameIdx] = useState(0);
+
+  useEffect(() => {
+    const t = setInterval(() => setNameIdx((n) => (n + 1) % SAMPLE_NAMES.length), 2200);
+    return () => clearInterval(t);
+  }, []);
 
   const sendToAPI = async (username) => {
     try {
@@ -84,7 +92,7 @@ export default function UsernameForm({ onSubmitComplete }) {
         console.error('Error during process:', error);
 
         if (error.message === 'USER_NOT_FOUND') {
-          toast.error('User not found. Please try with a different username.');
+          toast.error("That user doesn't exist. Even Reddit has no record of them. 🫥");
         } else {
           toast.error(error.message || 'An unknown error occurred. Please try again.');
         }
@@ -109,7 +117,7 @@ export default function UsernameForm({ onSubmitComplete }) {
                 emitEnergy(Math.min(0.9, 0.25 + e.target.value.length * 0.06));
               }}
               onFocus={() => emitEnergy(0.3)}
-              placeholder="reddit_username"
+              placeholder={SAMPLE_NAMES[nameIdx]}
               disabled={isLoading}
               autoComplete="off"
               spellCheck={false}
@@ -126,10 +134,10 @@ export default function UsernameForm({ onSubmitComplete }) {
             {isLoading ? (
               <>
                 <div className="animate-spin rounded-full h-3.5 w-3.5 border-2 border-white/25 border-t-white"></div>
-                <span>Preparing</span>
+                <span>Heating up…</span>
               </>
             ) : (
-              <>Get roasted <span aria-hidden>→</span></>
+              <>Roast me <span aria-hidden>🔥</span></>
             )}
           </ConfettiButton>
         </div>

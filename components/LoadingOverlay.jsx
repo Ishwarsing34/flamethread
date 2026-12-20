@@ -139,19 +139,19 @@ export default function LoadingOverlay({ show, onComplete, hasApiError, shouldRe
   const steps = [
     {
       key: "extract",
-      title: "Reading your profile",
-      detail: "Collecting public comments and posts…",
+      title: "Stalking your profile (legally)",
+      detail: "Reading your public comments…",
       state: isInitialized ? "done" : "active",
     },
     {
       key: "pattern",
-      title: "Finding patterns",
-      detail: `Analysing ${trainingCount.toLocaleString()} signals`,
+      title: "Diagnosing your personality",
+      detail: `${trainingCount.toLocaleString()} red flags found`,
       state: isTrainingComplete ? "done" : loadingStep >= 1 ? "active" : "waiting",
     },
     {
       key: "roast",
-      title: "Writing the roast",
+      title: "Sharpening the burns",
       detail: finalizationProgress >= 100 ? "Ready" : loadingStep >= 2 ? `${finalizationProgress}%` : "Queued",
       state: finalizationProgress >= 100 ? "done" : loadingStep >= 2 ? "active" : "waiting",
     },
@@ -167,7 +167,7 @@ export default function LoadingOverlay({ show, onComplete, hasApiError, shouldRe
       <div className="unselectable w-full max-w-md px-5">
         <p className="eyebrow mb-3">Working on it.</p>
         <h2 className="text-3xl sm:text-4xl font-medium tracking-[-0.035em] leading-[1.05] text-ink mb-8">
-          Cooking your roast
+          Preheating the oven
         </h2>
 
         <div className="surface shadow-window divide-y divide-line overflow-hidden">
@@ -210,7 +210,7 @@ export default function LoadingOverlay({ show, onComplete, hasApiError, shouldRe
         </div>
 
         <p className="mt-5 font-mono text-xs text-ink-3">
-          {isStuck ? "Almost there — the AI is being dramatic." : "This usually takes about 30 seconds."}
+          {isStuck ? "Almost there. The AI is being dramatic." : "About 30 seconds. Use this time to reflect on your choices."}
         </p>
       </div>
     </div>

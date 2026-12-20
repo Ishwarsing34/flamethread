@@ -1,6 +1,7 @@
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next"
 import SmoothScroll from "@/components/SmoothScroll";
+import TitleFun from "@/components/fun/TitleFun";
 
 export const metadata = {
   title: "Flamethread | Roast your Reddit Profile",
@@ -12,6 +13,7 @@ export default function RootLayout({ children }) {
     <html lang="en">
       <body>
         <SmoothScroll />
+        <TitleFun />
         {children}
       </body>
       <Analytics />

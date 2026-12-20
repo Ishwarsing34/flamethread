@@ -5,7 +5,7 @@ import UsernameForm from "@/components/UsernameForm";
 import Footer from "@/components/Footer";
 import Background from "@/components/Background";
 import { Toaster, toast } from "sonner";
-import config from '../config.json';
+import config from '@/lib/config';
 import RoastCarousel from "@/components/RoastCarousel";
 import FAQ from "@/components/FAQ";
 import LoadingOverlay from "@/components/LoadingOverlay";
@@ -19,6 +19,8 @@ import ScrollProgress from "@/components/motion/ScrollProgress";
 import CountUp from "@/components/motion/CountUp";
 import SpotlightCard from "@/components/motion/SpotlightCard";
 import EmberFieldLazy from "@/components/EmberFieldLazy";
+import LiveFeed from "@/components/fun/LiveFeed";
+import Stickers from "@/components/fun/Stickers";
 
 const SAMPLE_ROASTS = [
   {
@@ -223,7 +225,7 @@ function PageContent() {
           </div>
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }} className="inline-flex items-center gap-2 pl-1.5 pr-3 py-1 rounded-full border border-line bg-white text-xs text-ink-2 mb-8 shadow-[0_1px_2px_rgba(20,20,20,0.04)]">
             <span className="px-1.5 py-0.5 rounded-full bg-ink text-white text-[10px] font-medium">New</span>
-            Flamethread v2.0 · deeper burns, faster roasts
+            Flamethread v2.0 · now 40% meaner
           </motion.div>
 
           <SplitHeadline
@@ -232,16 +234,18 @@ function PageContent() {
           />
 
           <motion.p initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.55, ease: [0.22, 1, 0.36, 1] }} className="mt-6 max-w-xl mx-auto text-base sm:text-lg text-ink-2 leading-relaxed">
-            Enter a username. Our AI reads every public comment and writes the roast your friends were too polite to deliver.
+            Drop a username. Our AI reads every public comment, judges you in silence, then says it out loud. The roast your friends were too polite to deliver.
           </motion.p>
 
           <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.7, ease: [0.22, 1, 0.36, 1] }} className="mt-9">
             <UsernameForm onSubmitComplete={handleFormSubmit} />
-            <p className="mt-4 font-mono text-xs text-ink-3">Free · No sign-up · Public profiles only</p>
+            <LiveFeed />
+            <p className="mt-3 font-mono text-xs text-ink-3">Free · No sign-up · Therapy not included</p>
           </motion.div>
 
-          <div className="mt-16 sm:mt-20 max-w-5xl mx-auto">
+          <div className="relative mt-16 sm:mt-20 max-w-5xl mx-auto">
             <ProductWindow />
+            <Stickers />
           </div>
         </section>
 
@@ -265,7 +269,7 @@ function PageContent() {
         <section className="max-w-6xl w-full mx-auto px-5 sm:px-8 py-20 sm:py-28">
           <Reveal><p className="eyebrow mb-4">The Problem.</p></Reveal>
           <Reveal as="h2" delay={0.05} className="max-w-3xl text-4xl sm:text-5xl font-medium tracking-[-0.035em] leading-[1.05] text-ink">
-            Everyone has an opinion of you. Nobody has said it out loud.
+            Everyone has an opinion of you. Nobody has said it out loud. We will.
           </Reveal>
 
           <Stagger className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -289,9 +293,9 @@ function PageContent() {
 
           <Stagger className="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-4" gap={0.12}>
             {[
-              { v: 79032, l: "signals analysed per profile" },
-              { v: 5, l: "roast sections, one verdict" },
-              { v: 30, l: "seconds, start to finish" },
+              { v: 79032, l: "embarrassing signals analysed" },
+              { v: 5, l: "ways to feel personally attacked" },
+              { v: 30, l: "seconds until you question everything" },
             ].map((m) => (
               <StaggerItem key={m.l}>
                 <div className="px-2 py-6 border-t border-line">
@@ -408,9 +412,9 @@ function PageContent() {
           <Reveal className="rounded-2xl bg-ink text-white px-6 sm:px-14 py-16 sm:py-24 text-center relative overflow-hidden">
             <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_50%_60%_at_50%_0%,rgba(255,75,31,0.28),transparent_70%)]" />
             <h2 className="relative max-w-2xl mx-auto text-4xl sm:text-6xl font-medium tracking-[-0.04em] leading-[1.04]">
-              Stop wondering. Start getting roasted.
+              Be brave. Get roasted. Tell no one.
             </h2>
-            <p className="relative mt-5 text-white/60 max-w-md mx-auto">It takes about thirty seconds and costs nothing but your pride.</p>
+            <p className="relative mt-5 text-white/60 max-w-md mx-auto">Thirty seconds. Zero dollars. Some pride damage.</p>
             <div className="relative mt-9 flex justify-center">
               <Magnetic>
                 <button

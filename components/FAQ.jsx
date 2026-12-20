@@ -6,7 +6,7 @@ import { Reveal } from "@/components/motion/Reveal";
 
 const faqItems = [
   {
-    q: "How does this work?",
+    q: "How does this black magic work?",
     a: "We pull your public comments and posts, find the communities you live in and the things you say when nobody is watching, and an AI writes a personalised reality check from it.",
   },
   {
@@ -15,11 +15,11 @@ const faqItems = [
   },
   {
     q: "Is it really free?",
-    a: "It costs $0. Your ego may never recover, but the tool is free.",
+    a: "$0. Your ego, however, will be billed separately.",
   },
   {
-    q: "Can I roast a private account?",
-    a: "No. We can only roast public activity. If an account is private or suspended, you're safe from us.",
+    q: "Can I roast my ex / boss / mom?",
+    a: "Technically yes, if their account is public. Morally, that's between you and your group chat. Private or suspended accounts are safe from us.",
   },
   {
     q: "Why is it so mean?",
