@@ -1,0 +1,42 @@
+{
+  "name": "flamethread",
+  "version": "0.1.0",
+  "private": true,
+  "author": "Ishwar Singh",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "@radix-ui/react-slot": "^1.2.3",
+    "@react-three/fiber": "^9.8.2",
+    "@types/canvas-confetti": "^1.9.0",
+    "@vercel/analytics": "^1.5.0",
+    "@vitalets/google-translate-api": "^9.2.1",
+    "canvas-confetti": "^1.9.4",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "framer-motion": "^15.0.3",
+    "google-translate-api-x": "^10.7.2",
+    "lenis": "^1.3.16",
+    "lucide-react": "^0.525.0",
+    "next": "15.3.8",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "socket.io-client": "^4.8.1",
+    "sonner": "^2.0.6",
+    "tailwind-merge": "^3.3.1",
+    "three": "^0.187.0",
+    "translate-google-api": "^1.0.4"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3",
+    "@tailwindcss/postcss": "^4",
+    "eslint": "^9",
+    "eslint-config-next": "15.3.5",
+    "tailwindcss": "^4",
+    "tw-animate-css": "^1.3.5"
+  }
+}
