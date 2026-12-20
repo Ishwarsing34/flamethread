@@ -48,8 +48,9 @@ app.route('/api/roast', roastRouter);
 
 serve({
   fetch: app.fetch,
-  hostname: '127.0.0.1',
+  // Bind to loopback locally; hosts like Render set HOST=0.0.0.0.
+  hostname: process.env.HOST || '127.0.0.1',
   port,
 });
 
-console.log(`Server running at http://localhost:${port}`);
+console.log(`Server running on ${process.env.HOST || '127.0.0.1'}:${port}`);
