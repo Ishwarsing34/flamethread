@@ -5,6 +5,12 @@ import { ConfettiButton } from "@/components/confetti-button";
 import { toast } from 'sonner';
 import config from '../config.json';
 
+const emitEnergy = (level) => {
+  if (typeof window !== "undefined") {
+    window.dispatchEvent(new CustomEvent("ember:energy", { detail: { level } }));
+  }
+};
+
 export default function UsernameForm({ onSubmitComplete }) {
   const [username, setUsername] = useState('');
   const [isLoading, setIsLoading] = useState(false);
@@ -43,6 +49,7 @@ export default function UsernameForm({ onSubmitComplete }) {
     e.preventDefault();
     if (username.trim() && !isLoading) {
       setIsLoading(true);
+      emitEnergy(2);
       
       const loadingTimeout = setTimeout(() => {
         onSubmitComplete?.();
@@ -97,7 +104,11 @@ export default function UsernameForm({ onSubmitComplete }) {
             <input
               type="text"
               value={username}
-              onChange={(e) => setUsername(e.target.value)}
+              onChange={(e) => {
+                setUsername(e.target.value);
+                emitEnergy(Math.min(0.9, 0.25 + e.target.value.length * 0.06));
+              }}
+              onFocus={() => emitEnergy(0.3)}
               placeholder="reddit_username"
               disabled={isLoading}
               autoComplete="off"

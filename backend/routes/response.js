@@ -38,13 +38,22 @@ async function getGeminiResponse(prompt, retryCount = 0, useProModel = false) {
         const modelName = "gemini-3-flash-preview";
         const url = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${apiKey}`;
         
-        const response = await fetch(url, {
-          method: 'POST',
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            contents: [{ parts: [{ text: prompt }] }]
-          })
-        });
+        let response;
+        for (let attempt = 0; attempt < 3; attempt++) {
+          response = await fetch(url, {
+            method: 'POST',
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: prompt }] }]
+            })
+          });
+          // 503 (overloaded) and 429 (rate limited) are usually transient: retry with backoff
+          if ((response.status === 503 || response.status === 429) && attempt < 2) {
+            await new Promise(r => setTimeout(r, 2000 * (attempt + 1)));
+            continue;
+          }
+          break;
+        }
 
         if (response.ok) {
           const result = await response.json();

@@ -218,7 +218,7 @@ function PageContent() {
 
         {/* ───────── Hero ───────── */}
         <section className="relative px-5 sm:px-8 pt-32 sm:pt-40 text-center">
-          <div className="absolute inset-x-0 top-0 h-[760px] overflow-hidden -z-[1] opacity-60 min-[1100px]:opacity-90 [mask-image:linear-gradient(to_bottom,#000_55%,transparent)]">
+          <div className="absolute inset-x-0 top-0 h-[760px] overflow-hidden -z-[1] opacity-40 md:opacity-60 min-[1100px]:opacity-90 [mask-image:linear-gradient(to_bottom,#000_55%,transparent)]">
             <EmberFieldLazy />
           </div>
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }} className="inline-flex items-center gap-2 pl-1.5 pr-3 py-1 rounded-full border border-line bg-white text-xs text-ink-2 mb-8 shadow-[0_1px_2px_rgba(20,20,20,0.04)]">

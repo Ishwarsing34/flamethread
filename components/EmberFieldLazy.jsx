@@ -6,7 +6,7 @@ import { useReducedMotion } from "framer-motion";
 
 const EmberField = dynamic(() => import("./EmberField"), { ssr: false });
 
-// Only mounts the WebGL scene on capable, motion-OK, non-tiny screens.
+// Mounts the WebGL scene only when WebGL works, motion is OK and the CPU is not tiny.
 export default function EmberFieldLazy() {
   const reduce = useReducedMotion();
   const [ok, setOk] = useState(false);
@@ -14,9 +14,8 @@ export default function EmberFieldLazy() {
   useEffect(() => {
     const canvas = document.createElement("canvas");
     const gl = canvas.getContext("webgl2") || canvas.getContext("webgl");
-    const wide = window.matchMedia("(min-width: 768px)").matches;
     const lowCpu = (navigator.hardwareConcurrency || 4) <= 2;
-    if (gl && wide && !lowCpu) {
+    if (gl && !lowCpu) {
       const id = window.requestIdleCallback ? requestIdleCallback(() => setOk(true)) : setTimeout(() => setOk(true), 300);
       return () => (window.cancelIdleCallback ? cancelIdleCallback(id) : clearTimeout(id));
     }

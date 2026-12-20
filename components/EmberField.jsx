@@ -4,8 +4,6 @@ import React, { useMemo, useRef, useState, useEffect } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 
-const COUNT = 1400;
-
 // A thread of points spiralling upward and fraying into embers.
 function makeDot() {
   const c = document.createElement("canvas");
@@ -18,7 +16,8 @@ function makeDot() {
   return new THREE.CanvasTexture(c);
 }
 
-function Thread({ pointer, x = 0, scale = 1, seed = 0 }) {
+function Thread({ pointer, energy, count = 1400, x = 0, scale = 1, seed = 0 }) {
+  const COUNT = count;
   const points = useRef();
   const dot = useMemo(() => makeDot(), []);
   const base = useMemo(() => {
@@ -46,14 +45,18 @@ function Thread({ pointer, x = 0, scale = 1, seed = 0 }) {
 
   useFrame((state, dt) => {
     const t = state.clock.elapsedTime;
+    // ease the shared energy value (typing raises it, submit bursts it)
+    energy.smooth += (energy.target - energy.smooth) * Math.min(1, dt * 3);
+    energy.target *= 1 - Math.min(1, dt * 0.6); // slowly cools down
+    const e = energy.smooth;
     for (let i = 0; i < COUNT; i++) {
-      base[i * 4 + 1] += dt * base[i * 4 + 3] * 0.18;
+      base[i * 4 + 1] += dt * base[i * 4 + 3] * (0.18 + e * 0.5);
       if (base[i * 4 + 1] > 1) base[i * 4 + 1] -= 1;
       const h = base[i * 4 + 1];
-      const a = base[i * 4] + (t + seed) * 0.35 + h * 5.5;
+      const a = base[i * 4] + (t + seed) * (0.35 + e * 0.9) + h * 5.5;
       // flame silhouette: wide belly low, narrowing to a tip
       const envelope = Math.sin(Math.PI * Math.pow(h, 0.7)) * (1 - h * 0.35);
-      const r = (0.35 + base[i * 4 + 2] * 0.9) * envelope * 1.6;
+      const r = (0.35 + base[i * 4 + 2] * 0.9) * envelope * 1.6 * (1 + e * 0.22);
       positions[i * 3] = Math.cos(a) * r + Math.sin(t * 0.8 + h * 6) * 0.08 * h;
       positions[i * 3 + 1] = h * 5 - 2.5;
       positions[i * 3 + 2] = Math.sin(a) * r;
@@ -76,23 +79,26 @@ function Thread({ pointer, x = 0, scale = 1, seed = 0 }) {
   );
 }
 
-// One thread each side of the headline on wide screens, a faint centred one otherwise.
-function Scene({ pointer }) {
+// Wide: one thread each side of the headline. Small screens: one lighter, centred thread.
+function Scene({ pointer, energy }) {
   const { size } = useThree();
-  const wide = size.width >= 1100;
-  if (wide) {
+  if (size.width >= 1100) {
     return (
       <>
-        <Thread pointer={pointer} x={-3.7} scale={0.72} seed={0} />
-        <Thread pointer={pointer} x={3.7} scale={0.72} seed={3} />
+        <Thread pointer={pointer} energy={energy} x={-3.7} scale={0.72} seed={0} />
+        <Thread pointer={pointer} energy={energy} x={3.7} scale={0.72} seed={3} />
       </>
     );
   }
-  return <Thread pointer={pointer} x={0} scale={0.8} seed={0} />;
+  if (size.width >= 768) {
+    return <Thread pointer={pointer} energy={energy} count={900} x={0} scale={0.8} />;
+  }
+  return <Thread pointer={pointer} energy={energy} count={380} x={0} scale={0.62} />;
 }
 
 export default function EmberField() {
   const pointer = useRef({ x: 0, y: 0 });
+  const energy = useRef({ target: 0, smooth: 0 }).current;
   const wrap = useRef(null);
   const [visible, setVisible] = useState(true);
 
@@ -101,11 +107,16 @@ export default function EmberField() {
       pointer.current.x = (e.clientX / window.innerWidth) * 2 - 1;
       pointer.current.y = (e.clientY / window.innerHeight) * 2 - 1;
     };
+    const onEnergy = (e) => {
+      energy.target = Math.max(energy.target, e.detail?.level ?? 0);
+    };
     window.addEventListener("pointermove", onMove, { passive: true });
+    window.addEventListener("ember:energy", onEnergy);
     const io = new IntersectionObserver(([en]) => setVisible(en.isIntersecting), { threshold: 0 });
     if (wrap.current) io.observe(wrap.current);
     return () => {
       window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("ember:energy", onEnergy);
       io.disconnect();
     };
   }, []);
@@ -118,7 +129,7 @@ export default function EmberField() {
         frameloop={visible ? "always" : "never"}
         gl={{ antialias: false, alpha: true, powerPreference: "low-power" }}
       >
-        <Scene pointer={pointer} />
+        <Scene pointer={pointer} energy={energy} />
       </Canvas>
     </div>
   );

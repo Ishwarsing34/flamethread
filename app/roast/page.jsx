@@ -132,7 +132,14 @@ export default function RoastPage() {
                 const allComplete = handleSummaries(data.data);
 
                 if (!allComplete) {
+                    const pollStart = Date.now();
                     intervalId = setInterval(async () => {
+                        if (Date.now() - pollStart > 3 * 60 * 1000) {
+                            clearInterval(intervalId);
+                            setShowRoastResults(false);
+                            setError('Roast generation timed out. Please go back and try again.');
+                            return;
+                        }
                         try {
                             const pollResponse = await fetch(`${config.url}/api/roast/${encodeURIComponent(username)}`);
                             const pollData = await pollResponse.json();
